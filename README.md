@@ -1,2 +1,28 @@
 # YLL-Python-Code
-YLL Python Codes in Colab ipynb 
+
+YOLO26n 기반 객체 검출·의미 분할을 학습하고 2D LiDAR 관측과 연결하는 YLL 프로젝트의 Colab 노트북과 Python 코드다. 프로젝트 전체 구성과 Raspberry Pi 실행 절차는 [YLL 저장소](https://github.com/Protocol314/YLL)에서 확인할 수 있다.
+
+## Colab에서 실행
+
+Colab에서 **파일 → 노트북 열기 → GitHub**를 선택하고 `Protocol314/YLL-Python-Code`에서 아래 노트북을 연다. Google Drive에 사본을 저장한 뒤 첫 설정 셀의 Drive 경로와 원본 파일 이름을 확인하고 위에서부터 순서대로 실행한다.
+
+| 노트북 | 역할 | 실행 환경 |
+| --- | --- | --- |
+| [기존 장애물 검출 실행본](notebooks/YLL_colab_train_obstacles.ipynb) | Open Images 일부로 `person`·`obstacle` 검출기를 학습하고 평가한다. 실제 Colab에서 교체한 ⑧ NCNN·ONNX 내보내기와 ⑨ 인계 기록 코드를 포함한다. | GPU |
+| [Open Images 14만 장 준비](notebooks/YLL_colab_openimages_140k_dataset.ipynb) | Open Images V7에서 119,000장 학습·21,000장 검증 분할을 만들고 Drive에 `yll_140k.zip`을 저장한다. | CPU |
+| [14만 장 본학습 및 재개](notebooks/YLL_colab_yolo26n_140k_finetune.ipynb) | 초기 `best.pt`에서 미세 조정한다. 세션이 끊기면 같은 `RUN_NAME`과 설정으로 다시 열어 Drive의 `last.pt`에서 이어서 실행한다. | GPU |
+| [16종 검출·5종 의미 분할 추가학습](notebooks/YLL_colab_yolo26n_scene_finetune.ipynb) | COCO 2017 객체 검출과 ADE20K·COCO-Stuff 의미 분할을 각각 준비하고 학습·검증한다. 완료한 가중치를 Pi용 320px NCNN으로 내보낼 수 있다. | CPU 준비 후 GPU 학습 |
+
+- 초기 장애물 노트북의 ③ 설치와 ⑧ 변환은 [YLL 전체 저장소](https://github.com/Protocol314/YLL)의 설정·패키지·테스트·도구를 참조한다.
+- 추가학습은 작업마다 `TASK`를 선택하고 CPU에서 `ACTION="prepare"`, GPU에서 `"train"`을 실행한다. 중단한 실행은 같은 `RUN_ID`와 준비 묶음으로 `"resume"`을 선택한다. 완료된 실행은 `"evaluate"`로 확인하고, ⑨에서 내보내려면 ①의 `EXPORT_NCNN=True`를 지정한다.
+- 원본 이미지 ZIP, 시작 가중치와 학습 결과는 각 노트북에 지정한 Drive 경로에서 관리한다. 다운로드와 로컬 복원에 필요한 여유 공간을 먼저 확인한다. 데이터와 모델을 이용할 때는 각 원본의 이용 조건과 [Ultralytics 라이선스](https://www.ultralytics.com/license)를 확인한다.
+
+## Python 코드
+
+- [`scripts/colab/`](scripts/colab) 아래에는 코드 셀을 실행 순서대로 옮긴 `.py` 네 개가 있다. 셀 경계는 `# %%`로 표시했다. 초기 실행본의 `%pip` 명령은 해당 Python 인터프리터의 `pip` 호출로 옮겼다. Drive 마운트와 셀 간 상태를 사용하는 학습에는 Colab 노트북을 사용한다.
+- [`src/yll/`](src/yll)은 센서·영상 처리와 결합 로직, [`tools/`](tools)는 벤치마크·모델 변환·Pi 측정용 Python 도구다. Pi 실행에는 전체 YLL 저장소의 웹 자산과 설정 파일, Raspberry Pi 4B의 Ubuntu 22.04 arm64·ROS 2 Humble 환경이 필요하다. [Pi 실행 절차](https://github.com/Protocol314/YLL/blob/main/docs/13_PI_WEEKEND_RUNBOOK.md)
+- [yll-code](https://yll-code.jtech-co.workers.dev/)는 전체 YLL의 소스와 커밋 내역을 보여주는 공개 웹페이지다.
+
+## 확인된 평가 범위
+
+추가학습은 각 작업의 학습 50,000장과 공개 검증 2,000장에서 20 epoch를 완료했다. 공개 검증에서 320px PyTorch 체크포인트는 검출 mAP50–95 0.2617, 의미 분할 mIoU 0.6300을 기록했다. 두 320px NCNN의 박스·마스크 출력은 Windows CPU에서 확인했다. 신규 모델의 Pi 지연, 현장 정확도와 보정 후 센서 대응은 현장에서 평가한다. [학습·검증 기록](https://github.com/Protocol314/YLL/blob/main/docs/11_COLAB_HANDOFF.md)
