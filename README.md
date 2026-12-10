@@ -1,5 +1,7 @@
 # YLL-Python-Code
 
+![Python](https://img.shields.io/badge/language-Python-3776ab) ![Colab](https://img.shields.io/badge/training-Google%20Colab-f9ab00) ![YOLO26n](https://img.shields.io/badge/vision-YOLO26n-2563eb) ![NCNN](https://img.shields.io/badge/export-NCNN%20320px-16a085)
+
 YOLO26n 기반 객체 검출·의미 분할을 학습하고 2D LiDAR 관측과 연결하는 YLL 프로젝트의 Colab 노트북과 Python 코드다. 프로젝트 전체 구성과 Raspberry Pi 실행 절차는 [YLL 저장소](https://github.com/Protocol314/YLL)에서 확인할 수 있다.
 
 ## Colab에서 실행
@@ -25,4 +27,15 @@ Colab에서 **파일 → 노트북 열기 → GitHub**를 선택하고 `Protocol
 
 ## 확인된 평가 범위
 
-추가학습은 각 작업의 학습 50,000장과 공개 검증 2,000장에서 20 epoch를 완료했다. 공개 검증에서 320px PyTorch 체크포인트는 검출 mAP50–95 0.2617, 의미 분할 mIoU 0.6300을 기록했다. 두 320px NCNN의 박스·마스크 출력은 Windows CPU에서 확인했다. 신규 모델의 Pi 지연, 현장 정확도와 보정 후 센서 대응은 현장에서 평가한다. [학습·검증 기록](https://github.com/Protocol314/YLL/blob/main/docs/11_COLAB_HANDOFF.md)
+![객체 검출과 의미 분할의 20 Epoch 검증 곡선](https://raw.githubusercontent.com/Protocol314/YLL/1e68bbd861f775b3e3a81c47827e5850685d1bee/results/summaries/colab/scene_v2_train50k01/training_curves.png)
+
+그래프는 512px 학습 중 공개 검증 기록이다. 각 모델의 학습 50,000장·검증 2,000장을 사용했다. 아래는 PyTorch `best.pt`의 별도 공개 검증 결과다.
+
+| 모델·지표 | 512px | 320px |
+| --- | ---: | ---: |
+| 객체 검출 mAP50–95 | 0.3240 | 0.2617 |
+| 의미 분할 mIoU | 0.6630 | 0.6300 |
+
+[검출 320px NCNN](https://github.com/Protocol314/YLL/tree/main/models/scene_v2/detect) · [분할 320px NCNN](https://github.com/Protocol314/YLL/tree/main/models/scene_v2/semantic) · [평가 기록과 그래프 원본](https://github.com/Protocol314/YLL#학습-결과)
+
+두 320px NCNN의 박스·마스크 출력은 Windows CPU에서 확인했다. 신규 모델의 Pi 지연, 현장 정확도와 보정 후 센서 대응은 현장에서 평가한다. [학습·검증 기록](https://github.com/Protocol314/YLL/blob/main/docs/11_COLAB_HANDOFF.md)
