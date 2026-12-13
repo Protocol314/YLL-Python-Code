@@ -4,6 +4,14 @@
 
 YOLO26n 기반 객체 검출·의미 분할을 학습하고 2D LiDAR 관측과 연결하는 YLL 프로젝트의 Colab 노트북과 Python 코드다. 프로젝트 전체 구성과 Raspberry Pi 실행 절차는 [YLL 저장소](https://github.com/Protocol314/YLL)에서 확인할 수 있다.
 
+## Pi 4B 현장 검증 결과
+
+2026-12-14에 AI OFF·ON을 각각 20초간 측정했다. 15 Hz 미리보기와 브라우저 표시 경로 개선 후 Chrome 표시 평균은 OFF 8.80 → 13.60 FPS, ON 8.35 → 13.60 FPS였고 두 구간 모두 10 FPS 기준을 충족했다.
+
+첫 세 현장 bag의 `/scan`, 카메라 영상, `CameraInfo`는 저장본과 재생본의 메시지 수·원본 헤더가 일치했다. Pi에서 동일 영상 15장씩 비교한 결과 현재 YOLO 모델은 두 표적 장면에서 객체 박스를 생성하지 않았다. 독립 표적 보정과 B0–B4 실측 비교는 대기 중이다.
+
+[현장 검증 상세](docs/23_PI_FIELD_RESULTS.md) · [수치 요약 JSON](results/summaries/bench/pi_20261214_field_results.json)
+
 ## Colab에서 실행
 
 Colab에서 **파일 → 노트북 열기 → GitHub**를 선택하고 `Protocol314/YLL-Python-Code`에서 아래 노트북을 연다. Google Drive에 사본을 저장한 뒤 첫 설정 셀의 Drive 경로와 원본 파일 이름을 확인하고 위에서부터 순서대로 실행한다.

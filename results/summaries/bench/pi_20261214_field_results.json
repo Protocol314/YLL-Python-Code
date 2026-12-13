@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "date_kst": "2026-12-14",
+  "publication_scope": "normalized_measurement_summary",
+  "hardware_and_runtime": {
+    "board": "Raspberry Pi 4B",
+    "camera": "InnoMaker U20CAM",
+    "lidar": "RPLIDAR C1",
+    "field_ros": "ROS 2 Humble",
+    "source_camera_px": [
+      640,
+      480
+    ],
+    "model_input_px": [
+      320,
+      320
+    ],
+    "model_format": "FP32 NCNN",
+    "fps_browser": "Windows Chrome (foreground)",
+    "replay_detector_artifact_sha256": "0a0f28df4e2f66688cc5a461adf935fc0248d0ed00e0e2d43a5143236cb206c8",
+    "replay_semantic_artifact_sha256": "3e8c3d820ff066c340ff54ca3618fd7f89670f8450a10234174d72bbbcea4b91"
+  },
+  "fps_live_comparison": {
+    "window_s_each": 20,
+    "warmup_s_each": 5,
+    "test_order": [
+      "off",
+      "on"
+    ],
+    "acceptance_fps": {
+      "pi_jpeg": 10,
+      "chrome_display": 10
+    },
+    "preview_target_hz_before": 10,
+    "preview_target_hz_after": 15,
+    "before": {
+      "started_at_kst": "2026-12-14T05:19+09:00",
+      "windows": {
+        "off": {
+          "camera_raw_fps": 28.55,
+          "pi_jpeg_fps": 9.81,
+          "chrome_display_fps": 8.8,
+          "yolo_analysis_result_fps": 0,
+          "camera_raw_messages": 571,
+          "lidar_raw_messages": 201,
+          "lidar_raw_hz": 10.05,
+          "pi_jpeg_frames": 198,
+          "pi_jpeg_elapsed_s": 20.1749,
+          "chrome_display_frames": 176
+        },
+        "on": {
+          "camera_raw_fps": 23.85,
+          "pi_jpeg_fps": 9.58,
+          "chrome_display_fps": 8.35,
+          "yolo_analysis_result_fps": 1.5,
+          "camera_raw_messages": 477,
+          "lidar_raw_messages": 200,
+          "lidar_raw_hz": 10.0,
+          "pi_jpeg_frames": 192,
+          "pi_jpeg_elapsed_s": 20.0344,
+          "chrome_display_frames": 167
+        }
+      }
+    },
+    "after": {
+      "started_at_kst": "2026-12-14T05:33+09:00",
+      "windows": {
+        "off": {
+          "camera_raw_fps": 27.9,
+          "pi_jpeg_fps": 14.98,
+          "chrome_display_fps": 13.6,
+          "yolo_analysis_result_fps": 0,
+          "camera_raw_messages": 558,
+          "lidar_raw_messages": 200,
+          "lidar_raw_hz": 10.0,
+          "pi_jpeg_frames": 300,
+          "pi_jpeg_elapsed_s": 20.0232,
+          "chrome_display_frames": 272
+        },
+        "on": {
+          "camera_raw_fps": 23.8,
+          "pi_jpeg_fps": 14.31,
+          "chrome_display_fps": 13.6,
+          "yolo_analysis_result_fps": 1.4,
+          "camera_raw_messages": 476,
+          "lidar_raw_messages": 200,
+          "lidar_raw_hz": 10.0,
+          "pi_jpeg_frames": 287,
+          "pi_jpeg_elapsed_s": 20.0534,
+          "chrome_display_frames": 272
+        }
+      }
+    },
+    "after_both_metrics_pass_for_both_ai_states": true,
+    "yolo_fps_definition": "Published analysis results per second in the live pipeline."
+  },
+  "separate_dashboard_3m_run": {
+    "started_at_kst": "2026-12-14T05:27+09:00",
+    "approx_distance_m": 3,
+    "window_s_each": 20,
+    "raw_ros_topics_measured": false,
+    "lidar_hz_definition": "Observed first-ray timestamp updates in sampled dashboard responses per second.",
+    "windows": {
+      "off": {
+        "chrome_display_frames": 185,
+        "chrome_display_fps": 9.25,
+        "yolo_analysis_result_frames": 0,
+        "yolo_analysis_result_fps": 0,
+        "lidar_dashboard_updates": 37,
+        "lidar_dashboard_hz": 1.85
+      },
+      "on": {
+        "chrome_display_frames": 190,
+        "chrome_display_fps": 9.5,
+        "yolo_analysis_result_frames": 37,
+        "yolo_analysis_result_fps": 1.85,
+        "lidar_dashboard_updates": 36,
+        "lidar_dashboard_hz": 1.8
+      }
+    }
+  },
+  "rosbag2_capture_and_playback": {
+    "requested_record_s_per_scene": 20,
+    "capture_and_replay_in_separate_ros_domains": true,
+    "header_offset_reference": "Earliest original header stamp among the three topics in the same scene.",
+    "camera_info_preflight_k0": 0.0,
+    "camera_info_preflight_frame_id_empty": true,
+    "scenes": {
+      "wall_only": {
+        "description_ko": "벽만 있는 대조 장면",
+        "bag_duration_ns": 17683309477,
+        "topics": {
+          "/scan": {
+            "stored_messages": 151,
+            "replayed_messages": 151,
+            "all_original_headers_match": true,
+            "first_header_offset_ns": 2624289206,
+            "last_header_offset_ns": 17615628944,
+            "zero_header_stamps": 0,
+            "regressing_header_stamps": 0
+          },
+          "/camera/image_raw": {
+            "stored_messages": 523,
+            "replayed_messages": 523,
+            "all_original_headers_match": true,
+            "first_header_offset_ns": 0,
+            "last_header_offset_ns": 17693498626,
+            "zero_header_stamps": 0,
+            "regressing_header_stamps": 0
+          },
+          "/camera/camera_info": {
+            "stored_messages": 522,
+            "replayed_messages": 522,
+            "all_original_headers_match": true,
+            "first_header_offset_ns": 31368733,
+            "last_header_offset_ns": 17693498626,
+            "zero_header_stamps": 0,
+            "regressing_header_stamps": 0
+          }
+        }
+      },
+      "scan_plane_intersection": {
+        "description_ko": "스캔 평면을 가로지르는 받침 위 작은 상자",
+        "bag_duration_ns": 17698484131,
+        "topics": {
+          "/scan": {
+            "stored_messages": 178,
+            "replayed_messages": 178,
+            "all_original_headers_match": true,
+            "first_header_offset_ns": 0,
+            "last_header_offset_ns": 17684594712,
+            "zero_header_stamps": 0,
+            "regressing_header_stamps": 0
+          },
+          "/camera/image_raw": {
+            "stored_messages": 484,
+            "replayed_messages": 484,
+            "all_original_headers_match": true,
+            "first_header_offset_ns": 1405841872,
+            "last_header_offset_ns": 17779929348,
+            "zero_header_stamps": 0,
+            "regressing_header_stamps": 0
+          },
+          "/camera/camera_info": {
+            "stored_messages": 484,
+            "replayed_messages": 484,
+            "all_original_headers_match": true,
+            "first_header_offset_ns": 1405841872,
+            "last_header_offset_ns": 17779929348,
+            "zero_header_stamps": 0,
+            "regressing_header_stamps": 0
+          }
+        }
+      },
+      "below_scan_plane": {
+        "description_ko": "스캔 평면보다 낮은 표적",
+        "bag_duration_ns": 17680790411,
+        "topics": {
+          "/scan": {
+            "stored_messages": 177,
+            "replayed_messages": 177,
+            "all_original_headers_match": true,
+            "first_header_offset_ns": 0,
+            "last_header_offset_ns": 17577285063,
+            "zero_header_stamps": 0,
+            "regressing_header_stamps": 0
+          },
+          "/camera/image_raw": {
+            "stored_messages": 523,
+            "replayed_messages": 523,
+            "all_original_headers_match": true,
+            "first_header_offset_ns": 20371893,
+            "last_header_offset_ns": 17719028617,
+            "zero_header_stamps": 0,
+            "regressing_header_stamps": 0
+          },
+          "/camera/camera_info": {
+            "stored_messages": 522,
+            "replayed_messages": 522,
+            "all_original_headers_match": true,
+            "first_header_offset_ns": 56422533,
+            "last_header_offset_ns": 17719028617,
+            "zero_header_stamps": 0,
+            "regressing_header_stamps": 0
+          }
+        }
+      }
+    }
+  },
+  "fixed_input_ai_off_on_replay": {
+    "source_lidar_scans_total": 506,
+    "matched_camera_frames_total": 45,
+    "camera_sample_index_percent": [
+      18,
+      90
+    ],
+    "detection_confidence": 0.25,
+    "fusion_mode": "independent",
+    "scenes": {
+      "wall_only": {
+        "same_sampled_camera_frames": 15,
+        "stored_lidar_scans": 151,
+        "off_yolo_boxes": 0,
+        "on_frames_with_yolo_boxes": 0,
+        "on_semantic_wall_frames": 15,
+        "on_object_range_assignments": 0,
+        "same_lidar_output_off_and_on": true
+      },
+      "scan_plane_intersection": {
+        "same_sampled_camera_frames": 15,
+        "stored_lidar_scans": 178,
+        "off_yolo_boxes": 0,
+        "on_frames_with_yolo_boxes": 0,
+        "on_semantic_wall_frames": 15,
+        "on_object_range_assignments": 0,
+        "same_lidar_output_off_and_on": true
+      },
+      "below_scan_plane": {
+        "same_sampled_camera_frames": 15,
+        "stored_lidar_scans": 177,
+        "off_yolo_boxes": 0,
+        "on_frames_with_yolo_boxes": 0,
+        "on_semantic_wall_frames": 15,
+        "on_object_range_assignments": 0,
+        "same_lidar_output_off_and_on": true
+      }
+    },
+    "example_lidar_sector": {
+      "raw_lidar_start_deg": 174,
+      "raw_lidar_end_deg_exclusive": -164,
+      "wraps_at_180_deg": true,
+      "verified_same_surface_across_scenes": false,
+      "scene_median_range_m": {
+        "wall_only": 1.18,
+        "scan_plane_intersection": 0.26,
+        "below_scan_plane": 1.55
+      }
+    },
+    "direct_measured_wall_misattribution_test_status": "not_verified_no_detected_low_target",
+    "injected_candidate_guard_check": {
+      "basis": "Manually injected test candidate with an unchanged recorded low-scene scan.",
+      "result": "CAMERA_ONLY",
+      "range_m": null,
+      "range_source": "UNKNOWN"
+    }
+  },
+  "pending_field_verification": [
+    "camera_intrinsics_with_independent_target",
+    "lidar_camera_extrinsics_with_independent_target",
+    "camera_lidar_time_offset_with_independent_sweeps",
+    "new_detectable_low_target_capture",
+    "same_input_b0_b4_comparison_and_direct_wall_misattribution_test",
+    "long_duration_and_general_field_accuracy"
+  ],
+  "source_provenance": {
+    "kind": "SHA-256 of each corresponding original local JSON record",
+    "sha256": {
+      "fps_before": "a4fc4ee69cd109af80857bcd8d0deb06047c465fae52de31e12f9436afce4ed0",
+      "dashboard_3m": "8ab472bba66ffa79b458343982a2c28392d0b7f8fc56b469a5d9bbb64a9ff1b2",
+      "fps_after": "f6912f5131125cf8ad78a5f57ac491ac1e3cff24cfb65884a8f6bf3bd7b14a88",
+      "fps_deployment": "2357eccb8859e30d9704435f005bb5b1ad5e7f3ad3607572203a983605974d32",
+      "record_preflight": "c94a55c9a3badb9341d312e61b43b34df0f25646c86faf4dd80dec86a784d538",
+      "record_playback": "a1eacd6aa44701eb8ec40bb36dfbcadce6fd601f074783201a8abd1dad27f4ab",
+      "replay_ai_off_on": "8f217669f17bc6efda4280366ccef3900f49fb7717c48660c419bd19587a6ef2"
+    }
+  }
+}
