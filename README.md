@@ -36,6 +36,15 @@ Colab에서 **파일 → 노트북 열기 → GitHub**를 선택하고 `Protocol
 | 객체 검출 mAP50–95 | 0.3240 | 0.2617 |
 | 의미 분할 mIoU | 0.6630 | 0.6300 |
 
-[검출 320px NCNN](https://github.com/Protocol314/YLL/tree/main/models/scene_v2/detect) · [분할 320px NCNN](https://github.com/Protocol314/YLL/tree/main/models/scene_v2/semantic) · [평가 기록과 그래프 원본](https://github.com/Protocol314/YLL#학습-결과)
+[평가 기록과 그래프 원본](https://github.com/Protocol314/YLL#학습-결과) · [학습·검증 기록](https://github.com/Protocol314/YLL/blob/main/docs/11_COLAB_HANDOFF.md)
 
-두 320px NCNN의 박스·마스크 출력은 Windows CPU에서 확인했다. 신규 모델의 Pi 지연, 현장 정확도와 보정 후 센서 대응은 현장에서 평가한다. [학습·검증 기록](https://github.com/Protocol314/YLL/blob/main/docs/11_COLAB_HANDOFF.md)
+## Raspberry Pi 4B에 배치한 모델
+
+Pi 4B에는 아래 두 학습 실행의 `best.pt`를 각각 **320×320 FP32 NCNN**으로 변환해 배치했다.
+
+| 모델 | 원본 가중치 | 출력 | NCNN 파일 |
+| --- | --- | --- | --- |
+| YOLO26n 객체 검출 (`detect`) | `detect_train50k01/weights/best.pt` | 사람·차량·생활 물체 등 16개 클래스의 경계 상자와 신뢰도 | [검출 모델](https://github.com/Protocol314/YLL/tree/main/models/scene_v2/detect) |
+| YOLO26n-sem 의미 분할 (`semantic`) | `semantic_train50k01/weights/best.pt` | 기타·벽·바닥·도로·보도의 5개 픽셀 클래스 | [의미 분할 모델](https://github.com/Protocol314/YLL/tree/main/models/scene_v2/semantic) |
+
+2026-12-14 Pi 실기기 시험에서 AI ON으로 같은 카메라 프레임에 객체 박스와 벽 마스크를 표시했다. AI OFF로 전환해 이미 시작된 추론이 끝난 뒤 6초 동안 두 모델의 새 추론 호출은 각각 0회였으며, 카메라 미리보기는 25회, LiDAR 관측은 12회 갱신됐다. AI를 켜자 두 모델의 추론이 재개됐다. [Pi 실행과 전환 시험](https://github.com/Protocol314/YLL/blob/main/docs/13_PI_WEEKEND_RUNBOOK.md#ai-전환-확인) · [AI ON/OFF 캡처](https://github.com/Protocol314/YLL#pi-대시보드-실측) · [Pi 계측 기록](https://github.com/Protocol314/YLL/blob/main/results/summaries/bench/pi_20261214_scene_v2_dual.json) · [모델 명세](https://github.com/Protocol314/YLL/blob/main/docs/16_YLL_VISION_MODELS.md)
