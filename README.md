@@ -47,4 +47,14 @@ Pi 4B에는 아래 두 학습 실행의 `best.pt`를 각각 **320×320 FP32 NCNN
 | YOLO26n 객체 검출 (`detect`) | `detect_train50k01/weights/best.pt` | 사람·차량·생활 물체 등 16개 클래스의 경계 상자와 신뢰도 | [검출 모델](https://github.com/Protocol314/YLL/tree/main/models/scene_v2/detect) |
 | YOLO26n-sem 의미 분할 (`semantic`) | `semantic_train50k01/weights/best.pt` | 기타·벽·바닥·도로·보도의 5개 픽셀 클래스 | [의미 분할 모델](https://github.com/Protocol314/YLL/tree/main/models/scene_v2/semantic) |
 
+### 시스템 순서도
+
+![RGB 카메라의 객체 검출·표면 분할과 RPLIDAR C1의 원본 스캔이 융합 처리와 로컬 웹 대시보드로 이어지는 순서도](https://raw.githubusercontent.com/Protocol314/YLL/19039a4824d59da348be93730e9e4c5fcfe4c8c9/docs/diagrams/yll-system-architecture.png)
+
+### AI ON/OFF 실측 화면
+
 2026-12-14 Pi 실기기 시험에서 AI ON으로 같은 카메라 프레임에 객체 박스와 벽 마스크를 표시했다. AI OFF로 전환해 이미 시작된 추론이 끝난 뒤 6초 동안 두 모델의 새 추론 호출은 각각 0회였으며, 카메라 미리보기는 25회, LiDAR 관측은 12회 갱신됐다. AI를 켜자 두 모델의 추론이 재개됐다. [Pi 실행과 전환 시험](https://github.com/Protocol314/YLL/blob/main/docs/13_PI_WEEKEND_RUNBOOK.md#ai-전환-확인) · [AI ON/OFF 캡처](https://github.com/Protocol314/YLL#pi-대시보드-실측) · [Pi 계측 기록](https://github.com/Protocol314/YLL/blob/main/results/summaries/bench/pi_20261214_scene_v2_dual.json) · [모델 명세](https://github.com/Protocol314/YLL/blob/main/docs/16_YLL_VISION_MODELS.md)
+
+| AI ON · 객체 검출과 의미 분할 | AI OFF · 원본 카메라 영상 |
+| --- | --- |
+| ![AI ON 화면의 의자 검출 박스, 벽 분할 마스크와 표시·추론 FPS](https://raw.githubusercontent.com/Protocol314/YLL/19039a4824d59da348be93730e9e4c5fcfe4c8c9/results/summaries/bench/pi_20261214_dashboard/ai-on.png) | ![AI OFF 화면의 원본 영상, 수신 상태와 표시 FPS](https://raw.githubusercontent.com/Protocol314/YLL/19039a4824d59da348be93730e9e4c5fcfe4c8c9/results/summaries/bench/pi_20261214_dashboard/ai-off.png) |
