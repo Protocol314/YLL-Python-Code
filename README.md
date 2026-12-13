@@ -57,4 +57,7 @@ Pi 4B에는 아래 두 학습 실행의 `best.pt`를 각각 **320×320 FP32 NCNN
 
 | AI ON · 객체 검출과 의미 분할 | AI OFF · 원본 카메라 영상 |
 | --- | --- |
-| ![AI ON 화면의 의자 검출 박스, 벽 분할 마스크와 표시·추론 FPS](https://raw.githubusercontent.com/Protocol314/YLL/19039a4824d59da348be93730e9e4c5fcfe4c8c9/results/summaries/bench/pi_20261214_dashboard/ai-on.png) | ![AI OFF 화면의 원본 영상, 수신 상태와 표시 FPS](https://raw.githubusercontent.com/Protocol314/YLL/19039a4824d59da348be93730e9e4c5fcfe4c8c9/results/summaries/bench/pi_20261214_dashboard/ai-off.png) |
+| ![AI ON 화면의 의자와 테이블 검출 박스, 벽·바닥 분할 마스크](https://raw.githubusercontent.com/Protocol314/YLL/a6bee0d8f63de4becbe86cb73b19976904c1007d/results/summaries/bench/pi_20261214_dashboard/ai-on.png) | ![AI OFF 화면의 같은 실내 장면 원본 영상과 수신 상태](https://raw.githubusercontent.com/Protocol314/YLL/a6bee0d8f63de4becbe86cb73b19976904c1007d/results/summaries/bench/pi_20261214_dashboard/ai-off.png) |
+| 표시 9.6 FPS · 검출 5개(의자 4개·테이블 1개) · 추론 1.3 FPS | 표시 10.5 FPS · 분석 창 닫힘 |
+
+두 캡처는 약 3 m 거리에서 촬영한 같은 실내 장면이다. FPS는 각 캡처 순간의 화면 표시값이다.
