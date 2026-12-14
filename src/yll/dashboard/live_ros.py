@@ -69,7 +69,7 @@ def model_artifact_sha256(path: Path) -> str:
     )
 
 
-def _decode_image(msg: Any, cv2: Any, np: Any) -> Any:
+def _decode_image(msg: Any, cv2: Any, np: Any, *, preview_width: int | None = None) -> Any:
     converters = {"rgb8": cv2.COLOR_RGB2BGR, "mono8": cv2.COLOR_GRAY2BGR, "bgr8": None}
     if msg.encoding not in converters:
         raise ValueError(f"지원하지 않는 Image 인코딩 {msg.encoding!r}")
@@ -85,15 +85,21 @@ def _decode_image(msg: Any, cv2: Any, np: Any) -> Any:
     pixels = raw.reshape(height, step)[:, :row_bytes]
     if channels > 1:
         pixels = pixels.reshape(height, width, channels)
+    if preview_width is not None and width > preview_width:
+        pixels = _resize_preview(pixels, cv2, preview_width)
     convert = converters[msg.encoding]
     return np.ascontiguousarray(pixels) if convert is None else cv2.cvtColor(pixels, convert)
 
 
-def _encode_preview(image: Any, cv2: Any, width: int, quality: int) -> bytes:
+def _resize_preview(image: Any, cv2: Any, width: int) -> Any:
     height, original_width = image.shape[:2]
-    if original_width > width:
-        scaled_height = max(1, round(height * width / original_width))
-        image = cv2.resize(image, (width, scaled_height), interpolation=cv2.INTER_AREA)
+    scaled_height = max(1, round(height * width / original_width))
+    return cv2.resize(image, (width, scaled_height), interpolation=cv2.INTER_AREA)
+
+
+def _encode_preview(image: Any, cv2: Any, width: int, quality: int) -> bytes:
+    if image.shape[1] > width:
+        image = _resize_preview(image, cv2, width)
     ok, jpeg = cv2.imencode(".jpg", image, [cv2.IMWRITE_JPEG_QUALITY, quality])
     if not ok:
         raise ValueError("JPEG 인코딩 실패")
@@ -117,12 +123,14 @@ class _LatestCameraWorker:
 
     def __init__(
         self, process: Callable[[Any], None], rate_hz: float, *, name: str = "yll-camera",
+        fixed_cadence: bool = False,
     ) -> None:
         self._condition = Condition()
         self._pending: Any = None
         self._closed = False
         self._process = process
         self._period = 1.0 / rate_hz
+        self._fixed_cadence = fixed_cadence
         self._thread = Thread(target=self._run, name=name, daemon=True)
 
     def start(self) -> None:
@@ -130,8 +138,10 @@ class _LatestCameraWorker:
 
     def submit(self, msg: Any) -> None:
         with self._condition:
+            pending = self._pending is not None
             self._pending = msg
-            self._condition.notify()
+            if not pending:
+                self._condition.notify()
 
     def close(self) -> None:
         with self._condition:
@@ -151,7 +161,11 @@ class _LatestCameraWorker:
                     return
                 msg = self._pending
                 self._pending = None
-            next_frame = time.monotonic() + self._period
+            started = time.monotonic()
+            # 미리보기는 타이머의 작은 지연이 매 프레임 누적되지 않게 한다.
+            if not self._fixed_cadence or started - next_frame >= self._period:
+                next_frame = started
+            next_frame += self._period
             self._process(msg)
 
 
@@ -231,20 +245,23 @@ def run_ros(
             controls is not None and controls.revision == camera_controls().revision
         )
 
-    def read_camera(msg: Any) -> tuple[Any, int, str] | None:
+    def read_camera(msg: Any, *, preview_width: int | None = None) -> tuple[Any, int, str] | None:
         try:
             stamp_ns = stamp_ns_from_header(msg.header)
             optical_frame = str(msg.header.frame_id)
             if not optical_frame:
                 raise ValueError("Image header.frame_id가 비어 있습니다.")
-            return _decode_image(msg, cv2, np), stamp_ns, optical_frame
+            return _decode_image(msg, cv2, np, preview_width=preview_width), stamp_ns, optical_frame
         except (ValueError, TypeError, cv2.error) as exc:
             warn("카메라 메시지 해석 실패", exc)
             return None
 
     def process_preview(job: tuple[Any, LiveControls | None]) -> None:
         msg, controls = job
-        if not camera_current(controls) or (decoded := read_camera(msg)) is None:
+        if not camera_current(controls):
+            return
+        decoded = read_camera(msg, preview_width=preview_width)
+        if decoded is None:
             return
         image, stamp_ns, _ = decoded
         try:
@@ -258,7 +275,7 @@ def run_ros(
             )
 
     preview_worker = (
-        _LatestCameraWorker(process_preview, preview_hz, name="yll-preview")
+        _LatestCameraWorker(process_preview, preview_hz, name="yll-preview", fixed_cadence=True)
         if preview_hz is not None and publish_preview else None
     )
 

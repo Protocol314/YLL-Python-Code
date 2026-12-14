@@ -10,6 +10,10 @@ YOLO26n 기반 객체 검출·의미 분할을 학습하고 2D LiDAR 관측과 �
 
 첫 세 현장 bag의 `/scan`, 카메라 영상, `CameraInfo`는 저장본과 재생본의 메시지 수·원본 헤더가 일치했다. Pi에서 동일 영상 15장씩 비교한 결과 현재 YOLO 모델은 두 표적 장면에서 객체 박스를 생성하지 않았다. 독립 표적 보정과 B0–B4 실측 비교는 대기 중이다.
 
+Windows 자동 계측 도구는 Pi의 카메라 원본 수신률, JPEG 생성률, 브라우저 표시율과 YOLO 분석 결과 발행률을 함께 기록한다. Pi 대시보드는 웹 자산과 설정 파일이 포함된 전체 YLL 저장소에서 실행한다. [Windows 자동 계측 절차](https://github.com/Protocol314/YLL/blob/main/docs/13_PI_WEEKEND_RUNBOOK.md#windows에서-20초-offon-자동-계측)
+
+약 3 m 실내 장면을 별도로 20초씩 측정했을 때 Chrome 표시율은 AI OFF 9.25 FPS, AI ON 9.50 FPS였다. [별도 20초 시험 상세 집계](https://github.com/Protocol314/YLL/blob/main/results/summaries/bench/pi_20261214_dashboard_20s.json)
+
 [현장 검증 상세](docs/23_PI_FIELD_RESULTS.md) · [수치 요약 JSON](results/summaries/bench/pi_20261214_field_results.json)
 
 [실험 장치 사진](https://github.com/Protocol314/YLL#실험-장치-사진)에서 LiDAR·카메라 확대와 Raspberry Pi를 포함한 전체 구성을 볼 수 있다.
