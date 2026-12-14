@@ -12,6 +12,8 @@ YOLO26n 기반 객체 검출·의미 분할을 학습하고 2D LiDAR 관측과 �
 
 [현장 검증 상세](docs/23_PI_FIELD_RESULTS.md) · [수치 요약 JSON](results/summaries/bench/pi_20261214_field_results.json)
 
+[실험 장치 사진](https://github.com/Protocol314/YLL#실험-장치-사진)에서 LiDAR·카메라 확대와 Raspberry Pi를 포함한 전체 구성을 볼 수 있다.
+
 ## Colab에서 실행
 
 Colab에서 **파일 → 노트북 열기 → GitHub**를 선택하고 `Protocol314/YLL-Python-Code`에서 아래 노트북을 연다. Google Drive에 사본을 저장한 뒤 첫 설정 셀의 Drive 경로와 원본 파일 이름을 확인하고 위에서부터 순서대로 실행한다.
