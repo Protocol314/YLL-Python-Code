@@ -58,8 +58,8 @@ Pi 4B에는 아래 두 학습 실행의 `best.pt`를 각각 **320×320 FP32 NCNN
 
 | 모델 | 원본 가중치 | 출력 | NCNN 파일 |
 | --- | --- | --- | --- |
-| YOLO26n 객체 검출 (`detect`) | `detect_train50k01/weights/best.pt` | 사람·차량·생활 물체 등 16개 클래스의 경계 상자와 신뢰도 | [검출 모델](https://github.com/Protocol314/YLL/tree/main/models/scene_v2/detect) |
-| YOLO26n-sem 의미 분할 (`semantic`) | `semantic_train50k01/weights/best.pt` | 기타·벽·바닥·도로·보도의 5개 픽셀 클래스 | [의미 분할 모델](https://github.com/Protocol314/YLL/tree/main/models/scene_v2/semantic) |
+| YOLO26n 객체 검출 (`detect`) | `detect_train50k01/weights/best.pt` | 사람·차량·생활 물체 등 16개 클래스의 경계 상자와 신뢰도 | [검출 모델](https://github.com/Protocol314/YLL/tree/main/models/scene_v2/detect) · [Hugging Face 모델 카드](https://huggingface.co/JTech-Dev/yll-scene-v2-detect) |
+| YOLO26n-sem 의미 분할 (`semantic`) | `semantic_train50k01/weights/best.pt` | 기타·벽·바닥·도로·보도의 5개 픽셀 클래스 | [의미 분할 모델](https://github.com/Protocol314/YLL/tree/main/models/scene_v2/semantic) · [Hugging Face 모델 카드](https://huggingface.co/JTech-Dev/yll-scene-v2-semantic) |
 
 ### 시스템 순서도
 
