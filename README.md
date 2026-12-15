@@ -4,6 +4,8 @@
 
 YOLO26n 기반 객체 검출·의미 분할을 학습하고 2D LiDAR 관측과 연결하는 YLL 프로젝트의 Colab 노트북과 Python 코드다. 프로젝트 전체 구성과 Raspberry Pi 실행 절차는 [YLL 저장소](https://github.com/Protocol314/YLL)에서 확인할 수 있다.
 
+[YLL-Visual](https://github.com/Protocol314/YLL-Visual)에서 실험 장치 구성과 카메라·LiDAR 탐지 과정을 3D로 살펴볼 수 있다.
+
 ## Pi 4B 현장 검증 결과
 
 2026-12-14에 AI OFF·ON을 각각 20초간 측정했다. 15 Hz 미리보기와 브라우저 표시 경로 개선 후 Chrome 표시 평균은 OFF 8.80 → 13.60 FPS, ON 8.35 → 13.60 FPS였고 두 구간 모두 10 FPS 기준을 충족했다.
