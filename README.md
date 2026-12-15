@@ -61,6 +61,10 @@ Pi 4B에는 아래 두 학습 실행의 `best.pt`를 각각 **320×320 FP32 NCNN
 | YOLO26n 객체 검출 (`detect`) | `detect_train50k01/weights/best.pt` | 사람·차량·생활 물체 등 16개 클래스의 경계 상자와 신뢰도 | [검출 모델](https://github.com/Protocol314/YLL/tree/main/models/scene_v2/detect) · [Hugging Face 모델 카드](https://huggingface.co/JTech-Dev/yll-scene-v2-detect) |
 | YOLO26n-sem 의미 분할 (`semantic`) | `semantic_train50k01/weights/best.pt` | 기타·벽·바닥·도로·보도의 5개 픽셀 클래스 | [의미 분할 모델](https://github.com/Protocol314/YLL/tree/main/models/scene_v2/semantic) · [Hugging Face 모델 카드](https://huggingface.co/JTech-Dev/yll-scene-v2-semantic) |
 
+| 객체 검출 | 의미 분할 |
+| --- | --- |
+| [![Hugging Face에서 YLL 객체 검출 모델 열기](docs/images/yll-scene-v2-detect-og.png)](https://huggingface.co/JTech-Dev/yll-scene-v2-detect) | [![Hugging Face에서 YLL 의미 분할 모델 열기](docs/images/yll-scene-v2-semantic-og.png)](https://huggingface.co/JTech-Dev/yll-scene-v2-semantic) |
+
 ### 시스템 순서도
 
 ![RGB 카메라의 객체 검출·표면 분할과 RPLIDAR C1의 원본 스캔이 융합 처리와 로컬 웹 대시보드로 이어지는 순서도](https://raw.githubusercontent.com/Protocol314/YLL/19039a4824d59da348be93730e9e4c5fcfe4c8c9/docs/diagrams/yll-system-architecture.png)
